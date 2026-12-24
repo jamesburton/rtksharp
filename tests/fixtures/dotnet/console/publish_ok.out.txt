@@ -1,0 +1,4 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  App -> C:\work\proj\App\bin\Release\net10.0\App.dll
+  App -> C:\work\proj\App\bin\Release\net10.0\publish\

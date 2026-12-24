@@ -1,3 +1,5 @@
+using global::System.Text.RegularExpressions;
+
 namespace RtkSharp.Filters.Tests.Commands.Dotnet;
 
 /// <summary>
@@ -32,6 +34,8 @@ public class DotnetConsoleFilterTests
         name.StartsWith("build", StringComparison.Ordinal) ? "build"
         : name.StartsWith("restore", StringComparison.Ordinal) ? "restore"
         : name.StartsWith("run", StringComparison.Ordinal) ? "run"
+        : name.StartsWith("pack", StringComparison.Ordinal) ? "pack"
+        : name.StartsWith("publish", StringComparison.Ordinal) ? "publish"
         : "test";
 
     private static string Run(string name, string newline = "\n")
@@ -129,6 +133,7 @@ public class DotnetConsoleFilterTests
     [Theory]
     [InlineData("build_ok", "ok dotnet build: 1 projects, 0 errors, 1 warnings")]
     [InlineData("build_ok_incremental", "ok dotnet build: 1 projects, 0 errors, 0 warnings")]
+    [InlineData("build_quiet", "ok dotnet build: 1 projects, 0 errors, 0 warnings")]
     [InlineData("restore_ok", "ok dotnet restore:")]
     [InlineData("xv_pass", "ok dotnet test: 1 tests passed, 0 warnings in 1 assemblies (26 ms)")]
     [InlineData("ms_pass", "ok dotnet test: 1 tests passed")]
@@ -158,6 +163,78 @@ public class DotnetConsoleFilterTests
         var (stdout, _, _) = Load("run_ok", "\n");
 
         Assert.Equal(stdout, Run("run_ok"));
+    }
+
+    [Theory]
+    [InlineData("build_help")]
+    [InlineData("build_getproperty")]
+    public void Successful_output_that_is_not_a_build_log_passes_through(string name) =>
+        Assert.Equal(Load(name, "\n").Stdout, Run(name));
+
+    [Theory]
+    [InlineData("pack_ok", "Successfully created package", "ok dotnet pack: ")]
+    [InlineData("publish_ok", "\\publish\\", "ok dotnet publish: ")]
+    public void Pack_and_publish_say_where_the_artifacts_went(string name, string artifact, string verdict)
+    {
+        var result = Run(name);
+
+        Assert.Contains(artifact, result);
+        Assert.Contains(verdict, result);
+        Assert.DoesNotContain("Determining projects", result);
+    }
+
+    // "(pos N)" diffs are only readable if the arrows stay over the character they point at.
+    [Theory]
+    [InlineData("hb_iter")]
+    [InlineData("xv_fail")]
+    [InlineData("xv_filter_fail")]
+    [InlineData("mtp10_fail")]
+    [InlineData("mtp11_fail")]
+    public void Diff_carets_stay_aligned_with_the_strings(string name)
+    {
+        var lines = Run(name).Split('\n');
+        var checkedCarets = 0;
+        for (var i = 1; i < lines.Length; i++)
+        {
+            var caret = Regex.Match(lines[i], @"↓ \(pos (\d+)\)");
+            if (!caret.Success)
+            {
+                continue;
+            }
+
+            var expected = lines[i + 1].IndexOf("Expected: \"", StringComparison.Ordinal);
+            Assert.True(expected >= 0, lines[i + 1]);
+            Assert.Equal(expected + "Expected: \"".Length + int.Parse(caret.Groups[1].Value), caret.Index);
+            checkedCarets++;
+        }
+
+        Assert.True(checkedCarets > 0);
+    }
+
+    [Fact]
+    public void Totals_from_one_assembly_are_not_reported_for_a_run_cut_off_in_the_next()
+    {
+        const string output =
+            "  Failed A.One [1 ms]\n  Error Message:\n   a\n\nFailed!  - Failed:     1, Passed:     9, Skipped:     0, Total:    10, Duration: 3 ms - A.dll (net10.0)\n"
+            + "  Failed B.Two [1 ms]\n  Error Message:\n   b\n";
+
+        var result = RtkFilters.Filter("dotnet", ["test"], output, "", 1);
+
+        Assert.Contains("B.Two", result);
+        Assert.Contains("run totals are not in the captured output", result);
+        Assert.DoesNotContain("9 passed", result);
+    }
+
+    [Fact]
+    public void Merged_identical_failures_are_accounted_for()
+    {
+        const string one =
+            "  Failed A.One [1 ms]\n  Error Message:\n   a\n\nFailed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 3 ms - A.dll (net10.0)\n";
+
+        var result = RtkFilters.Filter("dotnet", ["test"], one + one, "", 1);
+
+        Assert.Contains("2 failed", result);
+        Assert.Contains("1 identical failures merged", result);
     }
 
     [Theory]

@@ -1,0 +1,6 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+C:\work\proj\Good\C.cs(2,40): warning CS0219: The variable 'unused' is assigned but its value is never used [C:\work\proj\Good\Good.csproj]
+  Good -> C:\work\proj\Good\bin\Release\net10.0\Good.dll
+  The package Good.1.0.0 is missing a readme. Go to https://aka.ms/nuget/authoring-best-practices/readme to learn why package readmes are important.
+  Successfully created package 'C:\work\proj\Good\bin\Release\Good.1.0.0.nupkg'.

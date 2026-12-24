@@ -132,7 +132,7 @@ internal static class DotnetConsoleFilter
         var lines = Lines(raw);
         if (exitCode == 0)
         {
-            return DotnetFilters.FilterRestore(raw, true);
+            return IsBuildLog(lines) ? DotnetFilters.FilterRestore(raw, true) : raw;
         }
 
         var errors = Diagnostics(lines, null).Where(d => d.Kind == "error").ToList();
@@ -152,6 +152,12 @@ internal static class DotnetConsoleFilter
             return Passthrough(lines, raw);
         }
 
+        // --help, -getProperty and the like print an answer, not a build log.
+        if (exitCode == 0 && !IsBuildLog(lines))
+        {
+            return raw;
+        }
+
         var parsed = DotnetFilters.ParseBuildFromText(raw);
         var projects = Math.Max(parsed.ProjectCount, 1);
         var status = exitCode == 0 ? "ok" : "fail";
@@ -165,6 +171,13 @@ internal static class DotnetConsoleFilter
 
         return Scrub(Join(Section("Warnings:", warnings, MaxWarnings), Section("Errors:", errors, MaxErrors), artifacts, verdict));
     }
+
+    private static bool IsBuildLog(string[] lines) =>
+        lines.All(string.IsNullOrWhiteSpace)
+        || lines.Any(l => NoisyLine.IsMatch(l)
+            || Diagnostic.IsMatch(l)
+            || l.StartsWith("Build succeeded", StringComparison.Ordinal)
+            || l.Contains("Successfully created package", StringComparison.Ordinal));
 
     private static string FilterTest(string[] args, string raw, int exitCode)
     {
@@ -201,9 +214,14 @@ internal static class DotnetConsoleFilter
 
         if (failures.Count > 0)
         {
-            var header = FailureHeader(totals, failures.Count, warnings, exitCode);
             // The same test failing identically on several target frameworks is listed once.
             var distinct = failures.DistinctBy(f => (f.Name, string.Join('\n', f.Message), string.Join('\n', f.Frames))).ToList();
+            var header = FailureHeader(totals, failures.Count, warnings, exitCode);
+            if (distinct.Count < failures.Count)
+            {
+                header += $"\n{failures.Count - distinct.Count} identical failures merged";
+            }
+
             return Scrub(Join(FailureSection(distinct), problemSection, Section("Errors:", errors, MaxErrors), string.Join('\n', noMatch), header));
         }
 
@@ -226,7 +244,7 @@ internal static class DotnetConsoleFilter
             // Exit code 8 is Microsoft.Testing.Platform's "zero tests ran".
             if (exitCode == 8 && totals is { Total: 0 } && problems.Count == 0)
             {
-                return "fail dotnet test: zero tests ran - no test matched (exit code 8)";
+                return "fail dotnet test: zero tests ran (exit code 8)";
             }
 
             return Passthrough(lines, raw);
@@ -251,7 +269,8 @@ internal static class DotnetConsoleFilter
 
     private static string FailureHeader(Totals? totals, int listed, int warnings, int exitCode)
     {
-        if (totals is null || totals.Failed == 0)
+        // More failures than the totals admit means a later assembly's totals line was cut off.
+        if (totals is null || totals.Failed < listed)
         {
             return $"fail dotnet test: {listed} failing tests found; run totals are not in the captured output (it may be truncated) (exit code {exitCode})";
         }
@@ -332,7 +351,7 @@ internal static class DotnetConsoleFilter
             }
             else if (section == "Error Message:")
             {
-                message.Add(Outdent(line, 3));
+                message.Add(message.Count == 0 ? Outdent(line, 3) : line.TrimEnd());
             }
             else if (section == "Stack Trace:" && trimmed.StartsWith("at ", StringComparison.Ordinal))
             {
@@ -349,13 +368,14 @@ internal static class DotnetConsoleFilter
         var message = block
             .TakeWhile(l => !l.StartsWith("  from ", StringComparison.Ordinal) && !l.TrimStart().StartsWith("at ", StringComparison.Ordinal))
             .Where(l => l.Trim().Length > 0)
-            .Select(l => Outdent(l, 2))
+            .Select((l, i) => i == 0 ? Outdent(l, 2) : l.TrimEnd())
             .ToList();
         var frames = block.Select(l => l.Trim()).Where(l => l.StartsWith("at ", StringComparison.Ordinal)).ToList();
         return new Failure(name, message, RelevantFrames(frames));
     }
 
-    // Removes the runner's own indentation, keeping the message's (diff carets depend on it).
+    // Removes the runner's own indentation. It only indents a message's first line; stripping the
+    // others would shift diff carets away from the text they point at.
     private static string Outdent(string line, int width)
     {
         var strip = 0;
