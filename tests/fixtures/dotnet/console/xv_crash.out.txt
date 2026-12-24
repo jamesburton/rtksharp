@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  Restored C:\work\proj\XVcrash\XVcrash.csproj (in 1.49 sec).
+  XVcrash -> C:\work\proj\XVcrash\bin\Debug\net10.0\XVcrash.dll
+Test run for C:\work\proj\XVcrash\bin\Debug\net10.0\XVcrash.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Blame: Attaching crash dump utility to process testhost (35220).
+No test matches the given testcase filter `FullyQualifiedName~CrashTests` in C:\work\proj\XVcrash\bin\Debug\net10.0\XVcrash.dll
+Data collector 'Blame' message: The specified inactivity time of 60 seconds has elapsed. Collecting hang dumps from testhost and its child processes.
+
+
+Attachments:
+  C:\work\proj\XVcrash\tr\6a414426-7cf1-448c-9b8a-27f0ed5bf6b1\Sequence_7cf9c1420fe94d5d917b159860c2dfb3.xml
+  C:\work\proj\XVcrash\tr\6a414426-7cf1-448c-9b8a-27f0ed5bf6b1\XVcrash.exe_38752_1798149727_crashdump.dmp

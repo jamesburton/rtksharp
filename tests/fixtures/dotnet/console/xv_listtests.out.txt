@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  XV -> C:\work\proj\XV\bin\Debug\net10.0\XV.dll
+Test run for C:\work\proj\XV\bin\Debug\net10.0\XV.dll (.NETCoreApp,Version=v10.0)
+The following Tests are available:
+    Demo.Tests.CalculatorTests.Adds_two_numbers
+    Demo.Tests.CalculatorTests.Greeting_matches
+    Demo.Tests.CalculatorTests.Length_matches(expected: 2, text: "[a]")
+    Demo.Tests.CalculatorTests.Length_matches(expected: 3, text: "[b]")
+    Demo.Tests.CalculatorTests.Throws_deep
+    Demo.Tests.CalculatorTests.Skipped_one

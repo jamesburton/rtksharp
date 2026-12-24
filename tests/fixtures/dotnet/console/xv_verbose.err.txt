@@ -1,0 +1,4 @@
+[xUnit.net 00:00:00.94]     Demo.Tests.CalculatorTests.Length_matches(expected: 2, text: "[a]") [FAIL]
+[xUnit.net 00:00:00.94]     Demo.Tests.CalculatorTests.Throws_deep [FAIL]
+[xUnit.net 00:00:00.95]     Demo.Tests.CalculatorTests.Greeting_matches [FAIL]
+Test Run Failed.

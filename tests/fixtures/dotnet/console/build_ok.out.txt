@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  Restored C:\work\proj\Good\Good.csproj (in 85 ms).
+C:\work\proj\Good\C.cs(2,40): warning CS0219: The variable 'unused' is assigned but its value is never used [C:\work\proj\Good\Good.csproj]
+  Good -> C:\work\proj\Good\bin\Debug\net10.0\Good.dll
+
+Build succeeded.
+
+C:\work\proj\Good\C.cs(2,40): warning CS0219: The variable 'unused' is assigned but its value is never used [C:\work\proj\Good\Good.csproj]
+    1 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.79

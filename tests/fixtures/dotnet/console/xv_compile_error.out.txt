@@ -1,0 +1,3 @@
+  Determining projects to restore...
+  Restored C:\work\proj\XVbad\XVbad.csproj (in 486 ms).
+C:\work\proj\XVbad\Bad.cs(1,32): error CS0029: Cannot implicitly convert type 'string' to 'int' [C:\work\proj\XVbad\XVbad.csproj::TargetFramework=net10.0]

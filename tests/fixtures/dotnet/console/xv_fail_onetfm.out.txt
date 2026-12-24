@@ -1,0 +1,36 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  XV -> C:\work\proj\XV\bin\Debug\net10.0\XV.dll
+Test run for C:\work\proj\XV\bin\Debug\net10.0\XV.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:01.59]     Demo.Tests.CalculatorTests.Skipped_one [SKIP]
+  Failed Demo.Tests.CalculatorTests.Length_matches(expected: 2, text: "[a]") [3 ms]
+  Error Message:
+   expected length 2 for [a]
+but got 3
+  Stack Trace:
+     at Demo.Tests.CalculatorTests.Length_matches(Int32 expected, String text) in C:\work\proj\XV\Tests.cs:line 16
+   at InvokeStub_CalculatorTests.Length_matches(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Demo.Tests.CalculatorTests.Throws_deep [< 1 ms]
+  Error Message:
+   System.InvalidOperationException : boom from helper
+  Stack Trace:
+     at Demo.Tests.Helper.Boom() in C:\work\proj\XV\Tests.cs:line 27
+   at Demo.Tests.CalculatorTests.Throws_deep() in C:\work\proj\XV\Tests.cs:line 19
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Failed Demo.Tests.CalculatorTests.Greeting_matches [6 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                   ↓ (pos 8)
+Expected: "Hello, World"
+Actual:   "Hello, Wrold"
+                   ↑ (pos 8)
+  Stack Trace:
+     at Demo.Tests.CalculatorTests.Greeting_matches() in C:\work\proj\XV\Tests.cs:line 11
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Skipped Demo.Tests.CalculatorTests.Skipped_one [1 ms]
+
+Failed!  - Failed:     3, Passed:     2, Skipped:     1, Total:     6, Duration: 81 ms - XV.dll (net10.0)

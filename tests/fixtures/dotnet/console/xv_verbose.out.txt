@@ -1,0 +1,77 @@
+Build started 24/12/2026 21:59:28.
+Test run for C:\work\proj\XV\bin\Debug\net10.0\XV.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+[xUnit.net 00:00:00.00] xUnit.net VSTest Adapter v3.1.5+1b188a7b0a (64-bit .NET 10.0.16)
+[xUnit.net 00:00:00.25]   Discovering: XV
+[xUnit.net 00:00:00.54]   Discovered:  XV
+[xUnit.net 00:00:00.81]   Starting:    XV
+[xUnit.net 00:00:00.94]       expected length 2 for [a]
+but got 3
+[xUnit.net 00:00:00.94]       Stack Trace:
+[xUnit.net 00:00:00.94]         C:\work\proj\XV\Tests.cs(16,0): at Demo.Tests.CalculatorTests.Length_matches(Int32 expected, String text)
+[xUnit.net 00:00:00.94]            at InvokeStub_CalculatorTests.Length_matches(Object, Span`1)
+[xUnit.net 00:00:00.94]            at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+[xUnit.net 00:00:00.94]       System.InvalidOperationException : boom from helper
+[xUnit.net 00:00:00.94]       Stack Trace:
+[xUnit.net 00:00:00.94]         C:\work\proj\XV\Tests.cs(27,0): at Demo.Tests.Helper.Boom()
+[xUnit.net 00:00:00.94]         C:\work\proj\XV\Tests.cs(19,0): at Demo.Tests.CalculatorTests.Throws_deep()
+[xUnit.net 00:00:00.94]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.94]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.95]       Assert.Equal() Failure: Strings differ
+[xUnit.net 00:00:00.95]                          ↓ (pos 8)
+[xUnit.net 00:00:00.95]       Expected: "Hello, World"
+[xUnit.net 00:00:00.95]       Actual:   "Hello, Wrold"
+[xUnit.net 00:00:00.95]                          ↑ (pos 8)
+[xUnit.net 00:00:00.95]       Stack Trace:
+[xUnit.net 00:00:00.95]         C:\work\proj\XV\Tests.cs(11,0): at Demo.Tests.CalculatorTests.Greeting_matches()
+[xUnit.net 00:00:00.95]            at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+[xUnit.net 00:00:00.95]            at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+[xUnit.net 00:00:00.95]     Demo.Tests.CalculatorTests.Skipped_one [SKIP]
+[xUnit.net 00:00:00.95]       not today
+[xUnit.net 00:00:00.96]   Finished:    XV (ID = '8720aaf2acd3e5e91a368101f69fb0355e26c7e35addb44f3fca27af9797b059')
+  Passed Demo.Tests.CalculatorTests.Length_matches(expected: 3, text: "[b]") [15 ms]
+  Failed Demo.Tests.CalculatorTests.Length_matches(expected: 2, text: "[a]") [2 ms]
+  Error Message:
+   expected length 2 for [a]
+but got 3
+  Stack Trace:
+     at Demo.Tests.CalculatorTests.Length_matches(Int32 expected, String text) in C:\work\proj\XV\Tests.cs:line 16
+   at InvokeStub_CalculatorTests.Length_matches(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+  Failed Demo.Tests.CalculatorTests.Throws_deep [< 1 ms]
+  Error Message:
+   System.InvalidOperationException : boom from helper
+  Stack Trace:
+     at Demo.Tests.Helper.Boom() in C:\work\proj\XV\Tests.cs:line 27
+   at Demo.Tests.CalculatorTests.Throws_deep() in C:\work\proj\XV\Tests.cs:line 19
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Passed Demo.Tests.CalculatorTests.Adds_two_numbers [< 1 ms]
+  Failed Demo.Tests.CalculatorTests.Greeting_matches [4 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                   ↓ (pos 8)
+Expected: "Hello, World"
+Actual:   "Hello, Wrold"
+                   ↑ (pos 8)
+  Stack Trace:
+     at Demo.Tests.CalculatorTests.Greeting_matches() in C:\work\proj\XV\Tests.cs:line 11
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+  Skipped Demo.Tests.CalculatorTests.Skipped_one [1 ms]
+
+Total tests: 6
+     Passed: 2
+     Failed: 3
+    Skipped: 1
+ Total time: 1.6800 Seconds
+     1>Project "C:\work\proj\XV\XV.csproj" on node 1 (VSTest target(s)).
+     1>_VSTestConsole:
+         MSB4181: The "VSTestTask" task returned false but did not log an error.
+     1>Done Building Project "C:\work\proj\XV\XV.csproj" (VSTest target(s)) -- FAILED.
+
+Build FAILED.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:02.46

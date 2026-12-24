@@ -156,7 +156,7 @@ internal static class FilterRegistry
             GhFilters.FormatPrList(JsonDocument.Parse(stdout).RootElement, HasUltraCompactFlag(args)),
 
         // ----- .NET -----
-        ["dotnet"] = (args, stdout, stderr, exitCode) => DotnetFilters.FilterBuild(stdout + stderr, exitCode == 0),
+        ["dotnet"] = (args, stdout, stderr, exitCode) => DotnetConsoleFilter.Filter(args, stdout, stderr, exitCode),
 
         // ----- JavaScript/TypeScript -----
         ["npm"] = (args, stdout, stderr, exitCode) => NpmFilters.FilterNpmOutput(stdout + stderr),

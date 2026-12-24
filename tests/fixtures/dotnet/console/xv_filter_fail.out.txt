@@ -1,0 +1,17 @@
+Test run for C:\work\proj\XV\bin\Debug\net10.0\XV.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Blame: Attaching crash dump utility to process testhost (41640).
+Data collector 'Blame' message: All tests finished running, Sequence file will not be generated.
+  Failed Demo.Tests.CalculatorTests.Greeting_matches [77 ms]
+  Error Message:
+   Assert.Equal() Failure: Strings differ
+                   ↓ (pos 8)
+Expected: "Hello, World"
+Actual:   "Hello, Wrold"
+                   ↑ (pos 8)
+  Stack Trace:
+     at Demo.Tests.CalculatorTests.Greeting_matches() in C:\work\proj\XV\Tests.cs:line 11
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:     0, Skipped:     0, Total:     1, Duration: 170 ms - XV.dll (net10.0)

@@ -1,0 +1,20 @@
+  Determining projects to restore...
+  Restored C:\work\proj\MS\MS.csproj (in 40.99 sec).
+CSC : warning MSTEST0001: Explicitly enable or disable tests parallelization (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0001) [C:\work\proj\MS\MS.csproj]
+C:\work\proj\MS\Tests.cs(9,38): warning MSTEST0025: Use 'Assert.Fail' instead of an always-failing 'Assert.AreEqual' assert (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0025) [C:\work\proj\MS\MS.csproj]
+C:\work\proj\MS\Tests.cs(12,29): warning MSTEST0032: Review or remove the assertion as its condition is known to be always true (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0032) [C:\work\proj\MS\MS.csproj]
+  MS -> C:\work\proj\MS\bin\Debug\net10.0\MS.dll
+Test run for C:\work\proj\MS\bin\Debug\net10.0\MS.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed Total_is_summed [28 ms]
+  Error Message:
+   Assert.AreEqual failed. Expected:<10>. Actual:<7>. 'expected' expression: '10', 'actual' expression: '3 + 4'. order total mismatch
+  Stack Trace:
+     at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.ThrowAssertAreEqualFailed(Object expected, Object actual, String userMessage) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 665
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, IEqualityComparer`1 comparer, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 492
+   at Microsoft.VisualStudio.TestTools.UnitTesting.Assert.AreEqual[T](T expected, T actual, String message, String expectedExpression, String actualExpression) in /_/src/TestFramework/TestFramework/Assertions/Assert.AreEqual.cs:line 405
+   at Demo.MsTests.OrderTests.Total_is_summed() in C:\work\proj\MS\Tests.cs:line 9
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+
+Failed!  - Failed:     1, Passed:     1, Skipped:     0, Total:     2, Duration: 60 ms - MS.dll (net10.0)

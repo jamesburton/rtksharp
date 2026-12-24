@@ -1,0 +1,15 @@
+  Determining projects to restore...
+  Restored C:\work\proj\MScrash\MScrash.csproj (in 967 ms).
+CSC : warning MSTEST0001: Explicitly enable or disable tests parallelization (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0001) [C:\work\proj\MScrash\MScrash.csproj]
+C:\work\proj\MScrash\Tests.cs(9,38): warning MSTEST0025: Use 'Assert.Fail' instead of an always-failing 'Assert.AreEqual' assert (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0025) [C:\work\proj\MScrash\MScrash.csproj]
+C:\work\proj\MScrash\Tests.cs(12,29): warning MSTEST0032: Review or remove the assertion as its condition is known to be always true (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0032) [C:\work\proj\MScrash\MScrash.csproj]
+  MScrash -> C:\work\proj\MScrash\bin\Debug\net10.0\MScrash.dll
+Test run for C:\work\proj\MScrash\bin\Debug\net10.0\MScrash.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+Blame: Attaching crash dump utility to process testhost (35868).
+
+
+
+Attachments:
+  C:\work\proj\MScrash\tr\6ac98d64-94a7-41f4-8057-ee33b4923008\Sequence_f53f5256a1f4459c8bbf6adcda3e0c64.xml
+  C:\work\proj\MScrash\tr\6ac98d64-94a7-41f4-8057-ee33b4923008\testhost.exe_35868_1798149843_crashdump.dmp

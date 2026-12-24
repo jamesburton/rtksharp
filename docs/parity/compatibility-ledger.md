@@ -117,3 +117,16 @@ See Step 4 output in `.superpowers/sdd/task-5-report.md` for the full file
 listing and spot-check confirmation that every file under
 `tests/parity/fixtures/` corresponds to a command actually run during this
 task (no fabricated content).
+
+## `RtkFilters.Filter("dotnet", ...)` dispatches on the subcommand (1.0.2)
+
+Deliberate deviation from the Rust proxy, library entry point only (`DotnetConsoleFilter`; the CLI's
+`DotnetCommand` is unchanged). Up to 1.0.1 every subcommand went through the build filter, so a failing
+`dotnet test` read as `fail dotnet build: ... 0 errors`.
+
+- `test`/`vstest`, `build`/`publish`/`pack` and `restore` have their own handling; all other subcommands
+  pass through.
+- The library has only the console text (no TRX or binlog), possibly cut short by the caller. A non-zero
+  exit yields failing tests, real diagnostics, or the raw output minus restore and warning lines; never a
+  summary that reports nothing wrong.
+- Fixtures: `tests/fixtures/dotnet/console/`.

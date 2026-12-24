@@ -1,0 +1,11 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  XV -> C:\work\proj\XV\bin\Debug\net10.0\XV.dll
+  XV -> C:\work\proj\XV\bin\Debug\net8.0\XV.dll
+Test run for C:\work\proj\XV\bin\Debug\net10.0\XV.dll (.NETCoreApp,Version=v10.0)
+Test run for C:\work\proj\XV\bin\Debug\net8.0\XV.dll (.NETCoreApp,Version=v8.0)
+A total of 1 test files matched the specified pattern.
+A total of 1 test files matched the specified pattern.
+
+
+Passed!  - Failed:     0, Passed:     1, Skipped:     0, Total:     1, Duration: 25 ms - XV.dll (net10.0)

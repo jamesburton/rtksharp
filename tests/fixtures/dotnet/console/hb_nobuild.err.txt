@@ -1,0 +1,3 @@
+[xUnit.net 00:00:00.70]     HandlebarsDotNet.Test.IteratorTests.ObjectIteratorWithValuesOfDifferentTypes [FAIL]
+[xUnit.net 00:00:00.72]     HandlebarsDotNet.Test.IteratorTests.IteratorWithItemsOfDifferentTypes [FAIL]
+[xUnit.net 00:00:00.73]     HandlebarsDotNet.Test.IteratorTests.IteratorWithNumberBeforeDictionaryItem [FAIL]

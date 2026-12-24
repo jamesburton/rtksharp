@@ -1,0 +1,6 @@
+MSBUILD : error MSB1001: Unknown switch.
+    Full command line: 'C:\Program Files\dotnet\sdk\11.0.101\MSBuild.exe -maxcpucount --verbosity:m -tlp:default=auto --property:EnableDefaultCompileItems=false --property:EnableDefaultEmbeddedResourceItems=false --property:EnableDefaultNoneItems=false --property:VSTestTestCaseFilter="FullyQualifiedName~TrailingLineBreakTests" --property:VSTestResultsDirectory="C:\work\yaml\YamlDotNet.Test\TestResults" --property:VSTestBlameCrash=true --property:VSTestBlameCrashCollectAlways=true --property:VSTestNoLogo=true --property:NuGetInteractive=false --property:VSTestVerbosity=n --property:VSTestArtifactsProcessingMode=collect --property:VSTestSessionCorrelationId=37588_cc5f4bc8-2e89-4bc6-990e-b538d4eadf72 --target:Restore --verbosity:n -tlp:verbosity=quiet --nologo -nodereuse:false YamlDotNet.Test.csproj --blame-crash-snapshot -distributedlogger:Microsoft.DotNet.Cli.Commands.MSBuild.MSBuildLogger,C:\Program Files\dotnet\sdk\11.0.101\dotnet.dll*Microsoft.DotNet.Cli.Commands.MSBuild.MSBuildForwardingLogger,C:\Program Files\dotnet\sdk\11.0.101\dotnet.dll -tlp:DISABLENODEDISPLAY'
+  Switches appended by response files:
+Switch: --blame-crash-snapshot
+
+For switch syntax, type "MSBuild -help"

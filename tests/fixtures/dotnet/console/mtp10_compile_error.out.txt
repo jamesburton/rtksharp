@@ -1,0 +1,1 @@
+C:\work\proj\mtp10\MTbad\Bad.cs(1,32): error CS0029: Cannot implicitly convert type 'string' to 'int' [C:\work\proj\mtp10\MTbad\MTbad.csproj]

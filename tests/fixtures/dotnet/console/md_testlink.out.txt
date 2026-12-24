@@ -1,0 +1,883 @@
+  Determining projects to restore...
+  Restored C:\work\md\src\SpecFileGen\SpecFileGen.csproj (in 323 ms).
+  Restored C:\work\md\src\Markdig\Markdig.csproj (in 415 ms).
+  Restored C:\work\md\src\Markdig.Tests\Markdig.Tests.csproj (in 469 ms).
+  SpecFileGen -> C:\work\md\src\SpecFileGen\bin\Debug\net10.0\SpecFileGen.dll
+  Markdig -> C:\work\md\src\Markdig\bin\Debug\net10.0\Markdig.dll
+  Regenerating Specs Files
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/CommonMark.md. Need to regenerate
+  Generating spec CommonMarkSpecs to C:\work\md\src\Markdig.Tests\Specs/CommonMark.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/AlertBlockSpecs.md. Need to regenerate
+  Generating spec Alert Blocks to C:\work\md\src\Markdig.Tests\Specs/AlertBlockSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/PipeTableSpecs.md. Need to regenerate
+  Generating spec Pipe Tables to C:\work\md\src\Markdig.Tests\Specs/PipeTableSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/FootnotesSpecs.md. Need to regenerate
+  Generating spec Footnotes to C:\work\md\src\Markdig.Tests\Specs/FootnotesSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/GenericAttributesSpecs.md. Need to regenerate
+  Generating spec Generic Attributes to C:\work\md\src\Markdig.Tests\Specs/GenericAttributesSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/EmphasisExtraSpecs.md. Need to regenerate
+  Generating spec Emphasis Extra to C:\work\md\src\Markdig.Tests\Specs/EmphasisExtraSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/GridTableSpecs.md. Need to regenerate
+  Generating spec Grid Tables to C:\work\md\src\Markdig.Tests\Specs/GridTableSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/CustomContainerSpecs.md. Need to regenerate
+  Generating spec Custom Containers to C:\work\md\src\Markdig.Tests\Specs/CustomContainerSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/DefinitionListSpecs.md. Need to regenerate
+  Generating spec Definition Lists to C:\work\md\src\Markdig.Tests\Specs/DefinitionListSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/EmojiSpecs.md. Need to regenerate
+  Generating spec Emoji to C:\work\md\src\Markdig.Tests\Specs/EmojiSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/AbbreviationSpecs.md. Need to regenerate
+  Generating spec Abbreviations to C:\work\md\src\Markdig.Tests\Specs/AbbreviationSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/MathSpecs.md. Need to regenerate
+  Generating spec Math to C:\work\md\src\Markdig.Tests\Specs/MathSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/BootstrapSpecs.md. Need to regenerate
+  Generating spec Bootstrap to C:\work\md\src\Markdig.Tests\Specs/BootstrapSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/MediaSpecs.md. Need to regenerate
+  Generating spec Media to C:\work\md\src\Markdig.Tests\Specs/MediaSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/AutoIdentifierSpecs.md. Need to regenerate
+  Generating spec Auto Identifiers to C:\work\md\src\Markdig.Tests\Specs/AutoIdentifierSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/TaskListSpecs.md. Need to regenerate
+  Generating spec Task Lists to C:\work\md\src\Markdig.Tests\Specs/TaskListSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/DiagramsSpecs.md. Need to regenerate
+  Generating spec Diagrams to C:\work\md\src\Markdig.Tests\Specs/DiagramsSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/JiraLinks.md. Need to regenerate
+  Generating spec Jira Links to C:\work\md\src\Markdig.Tests\Specs/JiraLinks.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\Specs/TableOfContentsSpecs.md. Need to regenerate
+  Generating spec Table of Contents to C:\work\md\src\Markdig.Tests\Specs/TableOfContentsSpecs.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\NormalizeSpecs/Headings.md. Need to regenerate
+  Generating spec Headings to C:\work\md\src\Markdig.Tests\NormalizeSpecs/Headings.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\PlainTextSpecs/SamplePlainText.md. Need to regenerate
+  Generating spec Sample to C:\work\md\src\Markdig.Tests\PlainTextSpecs/SamplePlainText.generated.cs...
+  Spec changed C:\work\md\src\Markdig.Tests\RoundtripSpecs/CommonMark.md. Need to regenerate
+  Generating spec Roundtrip to C:\work\md\src\Markdig.Tests\RoundtripSpecs/CommonMark.generated.cs...
+  There are 1592 spec tests in total
+  Markdig.Tests -> C:\work\md\src\Markdig.Tests\bin\Debug\net10.0\Markdig.Tests.dll
+Test run for C:\work\md\src\Markdig.Tests\bin\Debug\net10.0\Markdig.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+  Failed TestUnclosedTitleOnNextLine("[a]: /r \n\"t\" ok\n") [91 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 16 but was 18. Strings differ at index 9.
+  Expected: "[a]: /r \n"t" ok\n"
+  But was:  "[a]: /r \n \n"t" ok\n"
+  ---------------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestRoundtrip.RoundTrip(String markdown, String context) in C:\work\md\src\Markdig.Tests\TestRoundtrip.cs:line 27
+   at Markdig.Tests.RoundtripSpecs.TestLinkReferenceDefinition.TestUnclosedTitleOnNextLine(String value) in C:\work\md\src\Markdig.Tests\RoundtripSpecs\TestLinkReferenceDefinition.cs:line 227
+   at InvokeStub_TestLinkReferenceDefinition.TestUnclosedTitleOnNextLine(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestRoundtrip.RoundTrip(String markdown, String context) in C:\work\md\src\Markdig.Tests\TestRoundtrip.cs:line 27
+   at Markdig.Tests.RoundtripSpecs.TestLinkReferenceDefinition.TestUnclosedTitleOnNextLine(String value) in C:\work\md\src\Markdig.Tests\RoundtripSpecs\TestLinkReferenceDefinition.cs:line 227
+   at InvokeStub_TestLinkReferenceDefinition.TestUnclosedTitleOnNextLine(Object, Span`1)
+
+
+  Standard Output Messages:
+ ```````````````````Source
+ 
+ ```````````````````Result
+ [a]:·/r·
+ ·
+ "t"·ok
+ 
+ ```````````````````Expected
+ [a]:·/r·
+ "t"·ok
+ 
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 9      34   "     32   \u20;
+ *** 10     116  t     10   \n 
+ *** 12     32   \u20;   116  t  
+ *** 13     111  o     34   "  
+ *** 14     107  k     32   \u20;
+ *** 15     10   \n    111  o  
+ *** 16                107  k  
+ *** 17                10   \n 
+
+
+  Failed TestUnclosedTitleOnNextLine("\n\n[a]: /r\n[b]: /s\nnext\n\n\nafter\n") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 31 but was 37. Strings differ at index 10.
+  Expected: "\n\n[a]: /r\n[b]: /s\nnext\n\n\nafter\n"
+  But was:  "\n\n[a]: /r\n\n\n[b]: /s\n\n\nnext\n\n\n\n\nafter\n"
+  ------------------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestRoundtrip.RoundTrip(String markdown, String context) in C:\work\md\src\Markdig.Tests\TestRoundtrip.cs:line 27
+   at Markdig.Tests.RoundtripSpecs.TestLinkReferenceDefinition.TestUnclosedTitleOnNextLine(String value) in C:\work\md\src\Markdig.Tests\RoundtripSpecs\TestLinkReferenceDefinition.cs:line 227
+   at InvokeStub_TestLinkReferenceDefinition.TestUnclosedTitleOnNextLine(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestRoundtrip.RoundTrip(String markdown, String context) in C:\work\md\src\Markdig.Tests\TestRoundtrip.cs:line 27
+   at Markdig.Tests.RoundtripSpecs.TestLinkReferenceDefinition.TestUnclosedTitleOnNextLine(String value) in C:\work\md\src\Markdig.Tests\RoundtripSpecs\TestLinkReferenceDefinition.cs:line 227
+   at InvokeStub_TestLinkReferenceDefinition.TestUnclosedTitleOnNextLine(Object, Span`1)
+
+
+  Standard Output Messages:
+ ```````````````````Source
+ 
+ ```````````````````Result
+ 
+ 
+ [a]:·/r
+ 
+ 
+ [b]:·/s
+ 
+ 
+ next
+ 
+ 
+ 
+ 
+ after
+ 
+ ```````````````````Expected
+ 
+ 
+ [a]:·/r
+ [b]:·/s
+ next
+ 
+ 
+ after
+ 
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 10     91   [     10   \n 
+ *** 11     98   b     10   \n 
+ *** 12     93   ]     91   [  
+ *** 13     58   :     98   b  
+ *** 14     32   \u20;   93   ]  
+ *** 15     47   /     58   :  
+ *** 16     115  s     32   \u20;
+ *** 17     10   \n    47   /  
+ *** 18     110  n     115  s  
+ *** 19     101  e     10   \n 
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url\n(title\n\n[foo]","<p>(title</p>\n<p><a href=\"/url\">foo</a></p>") [9 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 43 but was 38. Strings differ at index 3.
+  Expected: "<p>(title</p>\n<p><a href="/url">foo</a></p>"
+  But was:  "<p>[foo]: /url\n(title</p>\n<p>[foo]</p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url
+ (title
+ 
+ [foo]
+ ```````````````````Result
+ <p>[foo]:·/url
+ (title</p>
+ <p>[foo]</p>
+ ```````````````````Expected
+ <p>(title</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      40   (     91   [  
+ *** 4      116  t     102  f  
+ *** 5      105  i     111  o  
+ *** 6      116  t     111  o  
+ *** 7      108  l     93   ]  
+ *** 8      101  e     58   :  
+ *** 9      60   <     32   \u20;
+ *** 11     112  p     117  u  
+ *** 12     62   >     114  r  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url\n\"title\n\n[foo]","<p>&quot;title</p>\n<p><a href=\"/url\">foo</a></p>") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 48 but was 43. Strings differ at index 3.
+  Expected: "<p>&quot;title</p>\n<p><a href="/url">foo</a></p>"
+  But was:  "<p>[foo]: /url\n&quot;title</p>\n<p>[foo]</p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url
+ "title
+ 
+ [foo]
+ ```````````````````Result
+ <p>[foo]:·/url
+ &quot;title</p>
+ <p>[foo]</p>
+ ```````````````````Expected
+ <p>&quot;title</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      38   &     91   [  
+ *** 4      113  q     102  f  
+ *** 5      117  u     111  o  
+ *** 7      116  t     93   ]  
+ *** 8      59   ;     58   :  
+ *** 9      116  t     32   \u20;
+ *** 10     105  i     47   /  
+ *** 11     116  t     117  u  
+ *** 12     108  l     114  r  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url\n'title\nnext line\n\n[foo]","<p>'title\nnext line</p>\n<p><a href=\"/url\">foo</a></p>") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 53 but was 48. Strings differ at index 3.
+  Expected: "<p>'title\nnext line</p>\n<p><a href="/url">foo</a></p>"
+  But was:  "<p>[foo]: /url\n'title\nnext line</p>\n<p>[foo]</p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url
+ 'title
+ next·line
+ 
+ [foo]
+ ```````````````````Result
+ <p>[foo]:·/url
+ 'title
+ next·line</p>
+ <p>[foo]</p>
+ ```````````````````Expected
+ <p>'title
+ next·line</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      39   '     91   [  
+ *** 4      116  t     102  f  
+ *** 5      105  i     111  o  
+ *** 6      116  t     111  o  
+ *** 7      108  l     93   ]  
+ *** 8      101  e     58   :  
+ *** 9      10   \n    32   \u20;
+ *** 10     110  n     47   /  
+ *** 11     101  e     117  u  
+ *** 12     120  x     114  r  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]:\n/url\n(title\n\n[foo]","<p>(title</p>\n<p><a href=\"/url\">foo</a></p>") [2 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 43 but was 38. Strings differ at index 3.
+  Expected: "<p>(title</p>\n<p><a href="/url">foo</a></p>"
+  But was:  "<p>[foo]:\n/url\n(title</p>\n<p>[foo]</p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:
+ /url
+ (title
+ 
+ [foo]
+ ```````````````````Result
+ <p>[foo]:
+ /url
+ (title</p>
+ <p>[foo]</p>
+ ```````````````````Expected
+ <p>(title</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      40   (     91   [  
+ *** 4      116  t     102  f  
+ *** 5      105  i     111  o  
+ *** 6      116  t     111  o  
+ *** 7      108  l     93   ]  
+ *** 8      101  e     58   :  
+ *** 9      60   <     10   \n 
+ *** 11     112  p     117  u  
+ *** 12     62   >     114  r  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url \n(title\n\n[foo]","<p>(title</p>\n<p><a href=\"/url\">foo</a></p>") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 43 but was 38. Strings differ at index 3.
+  Expected: "<p>(title</p>\n<p><a href="/url">foo</a></p>"
+  But was:  "<p>[foo]: /url\n(title</p>\n<p>[foo]</p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url·
+ (title
+ 
+ [foo]
+ ```````````````````Result
+ <p>[foo]:·/url
+ (title</p>
+ <p>[foo]</p>
+ ```````````````````Expected
+ <p>(title</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      40   (     91   [  
+ *** 4      116  t     102  f  
+ *** 5      105  i     111  o  
+ *** 6      116  t     111  o  
+ *** 7      108  l     93   ]  
+ *** 8      101  e     58   :  
+ *** 9      60   <     32   \u20;
+ *** 11     112  p     117  u  
+ *** 12     62   >     114  r  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url\t\n(title\n\n[foo]","<p>(title</p>\n<p><a href=\"/url\">foo</a></p>") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 43 but was 39. Strings differ at index 3.
+  Expected: "<p>(title</p>\n<p><a href="/url">foo</a></p>"
+  But was:  "<p>[foo]: /url\t\n(title</p>\n<p>[foo]</p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url→
+ (title
+ 
+ [foo]
+ ```````````````````Result
+ <p>[foo]:·/url→
+ (title</p>
+ <p>[foo]</p>
+ ```````````````````Expected
+ <p>(title</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      40   (     91   [  
+ *** 4      116  t     102  f  
+ *** 5      105  i     111  o  
+ *** 6      116  t     111  o  
+ *** 7      108  l     93   ]  
+ *** 8      101  e     58   :  
+ *** 9      60   <     32   \u20;
+ *** 11     112  p     117  u  
+ *** 12     62   >     114  r  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url \n\"title\" ok\n\n[foo]","<p>&quot;title&quot; ok</p>\n<p><a href=\"/url\">foo</a></p>") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 57 but was 58. Strings differ at index 3.
+  Expected: "<p>&quot;title&quot; ok</p>\n<p><a href="/url">foo</a></p>"
+  But was:  "<p>\n&quot;title&quot; ok</p>\n<p><a href="/url">foo</a></p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url·
+ "title"·ok
+ 
+ [foo]
+ ```````````````````Result
+ <p>
+ &quot;title&quot;·ok</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````Expected
+ <p>&quot;title&quot;·ok</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      38   &     10   \n 
+ *** 4      113  q     38   &  
+ *** 5      117  u     113  q  
+ *** 6      111  o     117  u  
+ *** 7      116  t     111  o  
+ *** 8      59   ;     116  t  
+ *** 9      116  t     59   ;  
+ *** 10     105  i     116  t  
+ *** 11     116  t     105  i  
+ *** 12     108  l     116  t  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url\n(a(b))\n\n[foo]","<p>(a(b))</p>\n<p><a href=\"/url\">foo</a></p>") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 43 but was 38. Strings differ at index 3.
+  Expected: "<p>(a(b))</p>\n<p><a href="/url">foo</a></p>"
+  But was:  "<p>[foo]: /url\n(a(b))</p>\n<p>[foo]</p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url
+ (a(b))
+ 
+ [foo]
+ ```````````````````Result
+ <p>[foo]:·/url
+ (a(b))</p>
+ <p>[foo]</p>
+ ```````````````````Expected
+ <p>(a(b))</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      40   (     91   [  
+ *** 4      97   a     102  f  
+ *** 5      40   (     111  o  
+ *** 6      98   b     111  o  
+ *** 7      41   )     93   ]  
+ *** 8      41   )     58   :  
+ *** 9      60   <     32   \u20;
+ *** 11     112  p     117  u  
+ *** 12     62   >     114  r  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url  \n\"title\" ok\n\n[foo]","<p>[foo]: /url  \n&quot;title&quot; ok</p>\n<p>[foo]</p>") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 54 but was 59. Strings differ at index 3.
+  Expected: "<p>[foo]: /url  \n&quot;title&quot; ok</p>\n<p>[foo]</p>"
+  But was:  "<p> \n&quot;title&quot; ok</p>\n<p><a href="/url">foo</a></p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url· 
+ "title"·ok
+ 
+ [foo]
+ ```````````````````Result
+ <p>·
+ &quot;title&quot;·ok</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````Expected
+ <p>[foo]:·/url··
+ &quot;title&quot;·ok</p>
+ <p>[foo]</p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      91   [     32   \u20;
+ *** 4      102  f     10   \n 
+ *** 5      111  o     38   &  
+ *** 6      111  o     113  q  
+ *** 7      93   ]     117  u  
+ *** 8      58   :     111  o  
+ *** 9      32   \u20;   116  t  
+ *** 10     47   /     59   ;  
+ *** 11     117  u     116  t  
+ *** 12     114  r     105  i  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url  \nnext\n\n[foo]","<p>[foo]: /url  \nnext</p>\n<p>[foo]</p>") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 38 but was 41. Strings differ at index 3.
+  Expected: "<p>[foo]: /url  \nnext</p>\n<p>[foo]</p>"
+  But was:  "<p>next</p>\n<p><a href="/url">foo</a></p>"
+  --------------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url· 
+ next
+ 
+ [foo]
+ ```````````````````Result
+ <p>next</p>
+ <p><a·href="/url">foo</a></p>
+ ```````````````````Expected
+ <p>[foo]:·/url··
+ next</p>
+ <p>[foo]</p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 3      91   [     110  n  
+ *** 4      102  f     101  e  
+ *** 5      111  o     120  x  
+ *** 6      111  o     116  t  
+ *** 7      93   ]     60   <  
+ *** 8      58   :     47   /  
+ *** 9      32   \u20;   112  p  
+ *** 10     47   /     62   >  
+ *** 11     117  u     10   \n 
+ *** 12     114  r     60   <  
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitle("[foo]: /url  ","<p>[foo]: /url  </p>") [< 1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected string length 20 but was 0. Strings differ at index 0.
+  Expected: "<p>[foo]: /url  </p>"
+  But was:  <string.Empty>
+  -----------^
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue, DiffStyle diffStyle, TextWriter output) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 86
+   at Markdig.Tests.TextAssert.AreEqual(String expectedValue, String actualValue) in C:\work\md\src\Markdig.Tests\TextAssert.cs:line 22
+   at Markdig.Tests.TestParser.PrintAssertExpected(String source, String result, String expected, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 117
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, MarkdownPipeline pipeline, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 98
+   at Markdig.Tests.TestParser.TestSpec(String inputText, String expectedOutputText, String extensions, Boolean plainText, String context) in C:\work\md\src\Markdig.Tests\TestParser.cs:line 85
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(String markdown, String expected) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 337
+   at InvokeStub_TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitle(Object, Span`1)
+
+
+  Standard Output Messages:
+ Pipeline configured with extensions: default
+ ```````````````````Source
+ [foo]:·/url· 
+ ```````````````````Result
+ 
+ ```````````````````Expected
+ <p>[foo]:·/url··</p>
+ ```````````````````
+ 
+ 
+ Index    Expected     Actual
+ ----------------------------
+ >>> 0      60   <             
+ *** 1      112  p             
+ *** 2      62   >             
+ *** 3      91   [             
+ *** 4      102  f             
+ *** 5      111  o             
+ *** 6      111  o             
+ *** 7      93   ]             
+ *** 8      58   :             
+ *** 9      32   \u20;           
+
+
+  Failed TestLinkReferenceDefinitionUnclosedTitleOnNextLine [2 ms]
+  Error Message:
+     Assert.That(condition, Is.True)
+  Expected: True
+  But was:  False
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.True(Boolean condition)
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitleOnNextLine() in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 310
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.True(Boolean condition)
+   at Markdig.Tests.TestLinkHelper.TestLinkReferenceDefinitionUnclosedTitleOnNextLine() in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 310
+
+
+  Failed TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine("[r]: /u\n(t",1,8) [5 ms]
+  Error Message:
+   System.InvalidOperationException : Sequence contains no elements
+  Stack Trace:
+     at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source)
+   at Markdig.Tests.TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(String markdown, Int32 line, Int32 start) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 353
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+1)    at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source)
+   at Markdig.Tests.TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(String markdown, Int32 line, Int32 start) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 353
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+
+  Failed TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine("[r]:\r\n/u \t\r(t",2,11) [< 1 ms]
+  Error Message:
+   System.InvalidOperationException : Sequence contains no elements
+  Stack Trace:
+     at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source)
+   at Markdig.Tests.TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(String markdown, Int32 line, Int32 start) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 353
+   at InvokeStub_TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+1)    at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.First[TSource](IEnumerable`1 source)
+   at Markdig.Tests.TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(String markdown, Int32 line, Int32 start) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 353
+   at InvokeStub_TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(Object, Span`1)
+   at System.Reflection.MethodBaseInvoker.InvokeWithFewArgs(Object obj, BindingFlags invokeAttr, Binder binder, Object[] parameters, CultureInfo culture)
+
+  Failed TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine("[r]: /u\n[s]: /v\nnext",2,16) [1 ms]
+  Error Message:
+     Assert.That(actual, Is.EqualTo(expected))
+  Expected: 2
+  But was:  0
+
+  Stack Trace:
+     at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(String markdown, Int32 line, Int32 start) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 359
+   at InvokeStub_TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(Object, Span`1)
+
+1)    at NUnit.Framework.Legacy.ClassicAssert.AreEqual(Object expected, Object actual)
+   at Markdig.Tests.TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(String markdown, Int32 line, Int32 start) in C:\work\md\src\Markdig.Tests\TestLinkHelper.cs:line 359
+   at InvokeStub_TestLinkHelper.TestParagraphAfterLinkReferenceDefinitionStartsAtItsLine(Object, Span`1)
+
+
+
+Failed!  - Failed:    17, Passed:   486, Skipped:     0, Total:   503, Duration: 320 ms - Markdig.Tests.dll (net10.0)

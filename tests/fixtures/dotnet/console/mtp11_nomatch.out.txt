@@ -1,0 +1,13 @@
+Running tests from C:\work\proj\mtp11\MT\bin\Debug\net10.0\MT.dll (net10.0|x64)
+C:\work\proj\mtp11\MT\bin\Debug\net10.0\MT.dll (net10.0|x64) Zero tests ran [+0/x0/?0] (477ms)
+Exit code: 8
+  Standard output: xUnit.net v3 Microsoft.Testing.Platform v2 Runner v3.2.2+728c1dce01 (64-bit .NET 10.0.16)
+  
+
+Test run summary: Zero tests ran
+  total: 0
+  failed: 0
+  succeeded: 0
+  skipped: 0
+  duration: 769ms
+Test run completed with non-success exit code: 8. No tests ran. See: https://aka.ms/testingplatform/exitcodes

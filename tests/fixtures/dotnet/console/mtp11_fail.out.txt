@@ -1,0 +1,48 @@
+Running tests from C:\work\proj\mtp11\MT\bin\Debug\net10.0\MT.dll (net10.0|x64)
+failed Demo.Tests.CalculatorTests.Throws_deep (14ms)
+  System.InvalidOperationException : boom from helper
+  from C:\work\proj\mtp11\MT\bin\Debug\net10.0\MT.dll (net10.0|x64)
+  Xunit.MicrosoftTestingPlatform.XunitException: System.InvalidOperationException : boom from helper
+    at Demo.Tests.Helper.Boom() in C:\work\proj\mtp11\MT\Tests.cs:27
+    at Demo.Tests.CalculatorTests.Throws_deep() in C:\work\proj\mtp11\MT\Tests.cs:19
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+failed Demo.Tests.CalculatorTests.Greeting_matches (102ms)
+  Assert.Equal() Failure: Strings differ
+                   ↓ (pos 8)
+Expected: "Hello, World"
+Actual:   "Hello, Wrold"
+                   ↑ (pos 8)
+  from C:\work\proj\mtp11\MT\bin\Debug\net10.0\MT.dll (net10.0|x64)
+  Assert.Equal() Failure: Strings differ
+                     ↓ (pos 8)
+  Expected: "Hello, World"
+  Actual:   "Hello, Wrold"
+                     ↑ (pos 8)
+    at Demo.Tests.CalculatorTests.Greeting_matches() in C:\work\proj\mtp11\MT\Tests.cs:11
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeWithNoArgs(Object obj, BindingFlags invokeAttr)
+skipped Demo.Tests.CalculatorTests.Skipped_one
+  not today
+  from C:\work\proj\mtp11\MT\bin\Debug\net10.0\MT.dll (net10.0|x64)
+failed Demo.Tests.CalculatorTests.Length_matches(expected: 2, text: "[a]") (0ms)
+  expected length 2 for [a]
+but got 3
+  from C:\work\proj\mtp11\MT\bin\Debug\net10.0\MT.dll (net10.0|x64)
+  expected length 2 for [a]
+  but got 3
+    at Demo.Tests.CalculatorTests.Length_matches(Int32 expected, String text) in C:\work\proj\mtp11\MT\Tests.cs:16
+    at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+    at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+C:\work\proj\mtp11\MT\bin\Debug\net10.0\MT.dll (net10.0|x64) failed with 3 error(s) [+2/x3/?1] (698ms)
+Exit code: 2
+  Standard output: xUnit.net v3 Microsoft.Testing.Platform v2 Runner v3.2.2+728c1dce01 (64-bit .NET 10.0.16)
+  
+
+Test run summary: Failed!
+  total: 6
+  failed: 3
+  succeeded: 2
+  skipped: 1
+  duration: 1s 716ms
+Test run completed with non-success exit code: 2. At least one test failed. See: https://aka.ms/testingplatform/exitcodes

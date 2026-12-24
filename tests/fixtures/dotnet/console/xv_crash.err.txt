@@ -1,0 +1,3 @@
+[xUnit.net 00:01:03.06]     [FATAL ERROR] Xunit.Sdk.TestPipelineException
+[xUnit.net 00:01:03.07] Catastrophic failure: Test process crashed with exit code -2146232797.
+Data collector 'Blame' message: Data collector caught an exception of type 'System.IO.FileNotFoundException': 'Collect dump was enabled but no dump file was generated.'. More details: Blame: Collecting hang dump failed with error...
