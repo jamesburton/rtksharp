@@ -212,6 +212,9 @@ public sealed class ProxyCommandTests
         Assert.Equal($"{marker} ", row!.Value.OriginalCmd);
     }
 
+    private static string[] ShellArgs(string script) =>
+        OperatingSystem.IsWindows() ? ["cmd", "/C", script] : ["sh", "-c", script];
+
     // -----------------------------------------------------------------------
     // Exit-code propagation: success and non-zero exit
     // -----------------------------------------------------------------------
@@ -222,7 +225,7 @@ public sealed class ProxyCommandTests
         using var guard = new VerbosityScope(0);
         using var db = new TempTrackingDb();
 
-        var exitCode = await ProxyCommand.RunAsync(["cmd", "/C", "exit 0"], executor: null);
+        var exitCode = await ProxyCommand.RunAsync(ShellArgs("exit 0"), executor: null);
         Assert.Equal(0, exitCode);
     }
 
@@ -232,7 +235,7 @@ public sealed class ProxyCommandTests
         using var guard = new VerbosityScope(0);
         using var db = new TempTrackingDb();
 
-        var exitCode = await ProxyCommand.RunAsync(["cmd", "/C", "exit 3"], executor: null);
+        var exitCode = await ProxyCommand.RunAsync(ShellArgs("exit 3"), executor: null);
         Assert.Equal(3, exitCode);
     }
 
@@ -264,7 +267,7 @@ public sealed class ProxyCommandTests
         Console.SetOut(capture);
         try
         {
-            var exitCode = await ProxyCommand.RunAsync(["cmd", "/C", "echo live-passthrough-marker"], executor: null);
+            var exitCode = await ProxyCommand.RunAsync(ShellArgs("echo live-passthrough-marker"), executor: null);
             Assert.Equal(0, exitCode);
         }
         finally

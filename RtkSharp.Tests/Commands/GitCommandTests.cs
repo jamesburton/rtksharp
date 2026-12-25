@@ -533,7 +533,8 @@ public sealed class GitCommandTests
         var lines = sw.ToString().Split('\n');
         // Summary line: hash + subject (relative date is non-deterministic, so match only the shape).
         Assert.Matches(LogHeaderRegex, lines[0]);
-        Assert.StartsWith("b315fe6 docs(cli): record Phase 1 dotnet pack verification", lines[0]);
+        // The abbreviated hash lengthens as the repository grows, so only its fixed prefix is pinned.
+        Assert.Matches(@"^b315fe6[0-9a-f]* docs\(cli\): record Phase 1 dotnet pack verification", lines[0]);
 
         var output = sw.ToString();
         Assert.Contains("2 files changed, 65 insertions(+)", output);

@@ -389,19 +389,13 @@ public sealed class TelemetryCommandTests
         var saltPath = TelemetryCommand.SaltFilePath();
         Directory.CreateDirectory(Path.GetDirectoryName(saltPath)!);
         File.WriteAllText(saltPath, "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcd");
-        File.SetAttributes(saltPath, FileAttributes.ReadOnly);
+        using var undeletable = new UndeletableFile(saltPath);
 
-        try
-        {
-            var stdout = new StringWriter { NewLine = "\n" };
-            var stderr = new StringWriter { NewLine = "\n" };
+        var stdout = new StringWriter { NewLine = "\n" };
+        var stderr = new StringWriter { NewLine = "\n" };
 
-            Assert.ThrowsAny<Exception>(() => TelemetryCommand.RunForget(stdout, stderr));
-        }
-        finally
-        {
-            File.SetAttributes(saltPath, FileAttributes.Normal);
-        }
+        Assert.ThrowsAny<Exception>(() => TelemetryCommand.RunForget(stdout, stderr));
+        Assert.True(File.Exists(saltPath));
     }
 
     [Fact]
@@ -414,22 +408,52 @@ public sealed class TelemetryCommandTests
 
         var markerPath = TelemetryCommand.TelemetryMarkerPath();
         File.WriteAllText(markerPath, "marker");
-        File.SetAttributes(markerPath, FileAttributes.ReadOnly);
+        using var undeletable = new UndeletableFile(markerPath);
 
-        try
+        var stdout = new StringWriter { NewLine = "\n" };
+        var stderr = new StringWriter { NewLine = "\n" };
+
+        // No salt file exists, so the marker-delete failure is the only thing that could throw —
+        // Rust's `let _ = std::fs::remove_file(&marker_path);` swallows it unconditionally.
+        var exit = TelemetryCommand.RunForget(stdout, stderr);
+
+        Assert.Equal(0, exit);
+        Assert.True(File.Exists(markerPath));
+    }
+
+    /// <summary>
+    /// Makes deleting a file fail until disposed. Windows refuses to delete a read-only file; on Unix
+    /// deletion is governed by the parent directory, so its write permission is removed instead.
+    /// </summary>
+    private sealed class UndeletableFile : IDisposable
+    {
+        private readonly string _path;
+
+        public UndeletableFile(string path)
         {
-            var stdout = new StringWriter { NewLine = "\n" };
-            var stderr = new StringWriter { NewLine = "\n" };
-
-            // No salt file exists, so the marker-delete failure is the only thing that could throw —
-            // Rust's `let _ = std::fs::remove_file(&marker_path);` swallows it unconditionally.
-            var exit = TelemetryCommand.RunForget(stdout, stderr);
-
-            Assert.Equal(0, exit);
+            _path = path;
+            if (OperatingSystem.IsWindows())
+            {
+                File.SetAttributes(path, FileAttributes.ReadOnly);
+            }
+            else
+            {
+                File.SetUnixFileMode(Path.GetDirectoryName(path)!, UnixFileMode.UserRead | UnixFileMode.UserExecute);
+            }
         }
-        finally
+
+        public void Dispose()
         {
-            File.SetAttributes(markerPath, FileAttributes.Normal);
+            if (OperatingSystem.IsWindows())
+            {
+                File.SetAttributes(_path, FileAttributes.Normal);
+            }
+            else
+            {
+                File.SetUnixFileMode(
+                    Path.GetDirectoryName(_path)!,
+                    UnixFileMode.UserRead | UnixFileMode.UserWrite | UnixFileMode.UserExecute);
+            }
         }
     }
 

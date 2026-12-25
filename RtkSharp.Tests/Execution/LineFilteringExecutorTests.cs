@@ -32,8 +32,15 @@ public sealed class LineFilteringExecutorTests
         public string? OnExit(int exitCode, string raw) => OnExitImpl?.Invoke(exitCode, raw);
     }
 
-    private static ExecutionRequest WindowsCommand(string script) =>
-        new("cmd", ["/d", "/s", "/c", script]);
+    /// <summary>
+    /// Runs <paramref name="script"/> (written in cmd syntax: <c>echo</c>/<c>exit</c> chained with
+    /// <c>&amp;</c>) under the host shell. In <c>sh</c>, <c>&amp;</c> backgrounds a command, so the
+    /// separator becomes <c>;</c> there.
+    /// </summary>
+    private static ExecutionRequest ShellCommand(string script) =>
+        OperatingSystem.IsWindows()
+            ? new("cmd", ["/d", "/s", "/c", script])
+            : new("sh", ["-c", script.Replace(" & ", "; ", StringComparison.Ordinal)]);
 
     [Fact]
     public async Task ExecuteAsync_MergesStdoutAndStderr_AsCompleteLines_NotByteChunks()
@@ -43,7 +50,7 @@ public sealed class LineFilteringExecutorTests
 
         // Interleave stdout/stderr writes; the filter must observe each as one whole line, never a
         // partial chunk - this is the defining difference from StreamingExecutor's byte-chunk mode.
-        var request = WindowsCommand("echo out-one & echo err-one 1>&2 & echo out-two & echo err-two 1>&2");
+        var request = ShellCommand("echo out-one & echo err-one 1>&2 & echo out-two & echo err-two 1>&2");
 
         var result = await executor.ExecuteAsync(request, filter);
 
@@ -74,7 +81,7 @@ public sealed class LineFilteringExecutorTests
             FeedLineImpl = line => line.Contains("keep", StringComparison.Ordinal) ? line + "\n" : null
         };
 
-        var request = WindowsCommand("echo keep-this & echo drop-this");
+        var request = ShellCommand("echo keep-this & echo drop-this");
 
         var originalOut = Console.Out;
         var capture = new StringWriter();
@@ -99,7 +106,7 @@ public sealed class LineFilteringExecutorTests
         var executor = new LineFilteringExecutor();
         var filter = new RecordingFilter { FeedLineImpl = _ => null };
 
-        var request = WindowsCommand("echo suppressed-line");
+        var request = ShellCommand("echo suppressed-line");
         var result = await executor.ExecuteAsync(request, filter);
 
         Assert.Equal(0, result.ExitCode);
@@ -117,7 +124,7 @@ public sealed class LineFilteringExecutorTests
             FlushResult = "FLUSHED-TAIL\n"
         };
 
-        var request = WindowsCommand("echo line-one");
+        var request = ShellCommand("echo line-one");
         var result = await executor.ExecuteAsync(request, filter);
 
         Assert.Contains("FLUSHED-TAIL", result.Filtered);
@@ -141,7 +148,7 @@ public sealed class LineFilteringExecutorTests
             }
         };
 
-        var request = WindowsCommand("echo body-line & exit 5");
+        var request = ShellCommand("echo body-line & exit 5");
         var result = await executor.ExecuteAsync(request, filter);
 
         Assert.Equal(5, result.ExitCode);
@@ -156,7 +163,7 @@ public sealed class LineFilteringExecutorTests
         var executor = new LineFilteringExecutor();
         var filter = new RecordingFilter { FeedLineImpl = _ => null };
 
-        var result = await executor.ExecuteAsync(WindowsCommand("exit 42"), filter);
+        var result = await executor.ExecuteAsync(ShellCommand("exit 42"), filter);
 
         Assert.True(result.WasStarted);
         Assert.Equal(42, result.ExitCode);
@@ -188,7 +195,7 @@ public sealed class LineFilteringExecutorTests
         var filter = new RecordingFilter { FeedLineImpl = line => line + "\n" };
 
         // Each line is ~20 bytes; several lines will exceed a 50-byte cap.
-        var request = WindowsCommand(
+        var request = ShellCommand(
             "echo aaaaaaaaaaaaaaaaaa & echo bbbbbbbbbbbbbbbbbb & echo cccccccccccccccccc & echo dddddddddddddddddd");
 
         var originalErr = Console.Error;
@@ -219,7 +226,7 @@ public sealed class LineFilteringExecutorTests
         var executor = new LineFilteringExecutorTestAccessor(rawCapOverride: 20);
         var filter = new RecordingFilter { FeedLineImpl = line => line + "\n" };
 
-        var request = WindowsCommand(
+        var request = ShellCommand(
             "echo aaaaaaaaaaaaaaaaaa & echo bbbbbbbbbbbbbbbbbb & echo cccccccccccccccccc & echo dddddddddddddddddd & echo eeeeeeeeeeeeeeeeee");
 
         var originalErr = Console.Error;
@@ -244,7 +251,7 @@ public sealed class LineFilteringExecutorTests
         var executor = new LineFilteringExecutorTestAccessor(rawCapOverride: 20);
         var filter = new RecordingFilter { FeedLineImpl = line => line + "\n" };
 
-        var request = WindowsCommand(
+        var request = ShellCommand(
             "echo aaaaaaaaaaaaaaaaaa 1>&2 & echo bbbbbbbbbbbbbbbbbb 1>&2 & echo cccccccccccccccccc 1>&2");
 
         var originalErr = Console.Error;
@@ -272,7 +279,7 @@ public sealed class LineFilteringExecutorTests
         var executor = new LineFilteringExecutorTestAccessor(rawCapOverride: 20);
         var filter = new RecordingFilter { FeedLineImpl = line => line + "\n" };
 
-        var request = WindowsCommand(
+        var request = ShellCommand(
             "echo aaaaaaaaaaaaaaaaaa & echo bbbbbbbbbbbbbbbbbb & echo cccccccccccccccccc & echo final-marker-line");
 
         var originalErr = Console.Error;

@@ -107,16 +107,17 @@ public sealed class RunCommandTests
     }
 
     [Fact]
-    public async Task RunAsync_SpawnFailure_RequestTargetsCmdWithSlashCFlag()
+    public async Task RunAsync_RequestTargetsPlatformShellWithCommandFlag()
     {
         // Verifies the shell/flag selection Rust's `if cfg!(windows) { "cmd" } else { "sh" }` /
-        // `if cfg!(windows) { "/C" } else { "-c" }` maps to on this (Windows) test host.
+        // `if cfg!(windows) { "/C" } else { "-c" }` maps to on the current test host.
         var fake = new FakeExecutor(new ExecutionResult("", "", 0, TimeSpan.Zero, true, null, false));
         _ = await RunCommand.RunAsync(["-c", "echo hi"], fake);
 
         Assert.Equal(1, fake.Calls);
-        Assert.Equal("cmd", fake.LastRequest!.FileName);
-        Assert.Equal(["/C", "echo hi"], fake.LastRequest.Arguments);
+        var (shell, flag) = OperatingSystem.IsWindows() ? ("cmd", "/C") : ("sh", "-c");
+        Assert.Equal(shell, fake.LastRequest!.FileName);
+        Assert.Equal([flag, "echo hi"], fake.LastRequest.Arguments);
         Assert.Equal(ExecutionCaptureMode.Inherit, fake.LastRequest.CaptureMode);
     }
 

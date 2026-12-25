@@ -493,12 +493,21 @@ public sealed class GrepCommandTests
         private readonly string _root =
             Path.Combine(Path.GetTempPath(), "rtksharp-grep-" + Guid.NewGuid().ToString("N"));
 
-        public TempDir() => Directory.CreateDirectory(_root);
+        // Deeply nested so that path compaction saves more than the group header costs, whatever the
+        // length of the host's temp path. With a short one (/tmp on Linux) the never-worse guard
+        // would correctly emit plain output instead of the grouped form these tests exercise.
+        private readonly string _files;
+
+        public TempDir()
+        {
+            _files = Path.Combine(_root, "nested-fixture-directory-one", "nested-fixture-directory-two", "src");
+            Directory.CreateDirectory(_files);
+        }
 
         /// <summary>Writes <paramref name="content"/> to <paramref name="name"/> and returns its path (forward slashes).</summary>
         public string Write(string name, string content)
         {
-            var full = Path.Combine(_root, name);
+            var full = Path.Combine(_files, name);
             File.WriteAllText(full, content);
             return full.Replace('\\', '/');
         }
