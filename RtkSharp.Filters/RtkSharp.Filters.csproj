@@ -50,7 +50,7 @@
       keeps only those 9 grammars, cutting the native payload by ~90%. Same managed assembly/API,
       just fewer bundled .dll/.so/.dylib files.
     -->
-    <PackageReference Include="RtkSharp.TreeSitter.Trimmed" Version="1.3.0-rtksharp.1" />
+    <PackageReference Include="RtkSharp.TreeSitter.Trimmed" Version="1.3.0-rtksharp.2" />
     <!--
       Pure-managed JavaScript parser (adams85/acornima, a maintained fork of Esprima.NET/acornjs,
       also used internally by Jint) producing a real ESTree AST — the AST analyzer backend for

@@ -11,6 +11,8 @@ on:
       - "tests/fixtures/**"
       - "hooks/**"
       - "rust-original/src/filters/**"
+      - "third-party/treesitter-dotnet-trimmed/**"
+      - "NuGet.Config"
       - ".gitattributes"
       - ".github/workflows/dotnet-ci.yml"
   workflow_dispatch:
