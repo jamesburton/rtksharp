@@ -314,9 +314,11 @@ public static class TrustCommand
     /// as a trust-store key, or <see langword="null"/> if it cannot be resolved. Port of Rust
     /// <c>canonical_key</c> (<c>trust.rs:80-86</c>), which wraps <c>std::fs::canonicalize</c> —
     /// requires the path to exist (canonicalize is not defined for a nonexistent path) and resolves
-    /// any symlink chain to its final target. This port approximates the latter via
-    /// <see cref="FileInfo.ResolveLinkTarget"/> (<c>returnFinalTarget: true</c>): exact for a genuine
-    /// reparse-point symlink, but does not attempt to replicate every corner of NTFS junction/hard-link
+    /// any symlink chain to its final target. On Unix this port resolves symlinks in every path
+    /// component, so an aliased directory (macOS <c>/var</c> -> <c>/private/var</c>) yields the same
+    /// key as the path <c>getcwd</c> reports. On Windows it approximates the latter via
+    /// <see cref="FileInfo.ResolveLinkTarget"/> (<c>returnFinalTarget: true</c>) on the file only: exact
+    /// for a genuine reparse-point symlink, but does not attempt to replicate every corner of NTFS junction/hard-link
     /// resolution <c>std::fs::canonicalize</c> may special-case on Windows — a documented,
     /// intentionally narrow divergence, not a silent one.
     /// </summary>
@@ -332,6 +334,11 @@ public static class TrustCommand
                 return null;
             }
 
+            if (!OperatingSystem.IsWindows())
+            {
+                return ResolveUnixLinks(Path.GetFullPath(filterPath), depth: 0);
+            }
+
             var info = new FileInfo(filterPath);
             var finalTarget = info.ResolveLinkTarget(returnFinalTarget: true);
             return finalTarget is not null ? finalTarget.FullName : Path.GetFullPath(filterPath);
@@ -340,6 +347,32 @@ public static class TrustCommand
         {
             return null;
         }
+    }
+
+    /// <summary>
+    /// Resolves every symlink in an absolute Unix path, parent directories included. Throws
+    /// <see cref="IOException"/> on a link cycle, which <see cref="CanonicalKey"/> treats as
+    /// unresolvable.
+    /// </summary>
+    private static string ResolveUnixLinks(string fullPath, int depth)
+    {
+        const int MaxLinkDepth = 40;
+        if (depth > MaxLinkDepth)
+        {
+            throw new IOException($"Too many levels of symbolic links: {fullPath}");
+        }
+
+        var resolved = "/";
+        foreach (var segment in fullPath.Split('/', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var next = Path.Combine(resolved, segment);
+            var target = new FileInfo(next).ResolveLinkTarget(returnFinalTarget: true);
+
+            // A link's target can itself sit below another symlinked directory.
+            resolved = target is null ? next : ResolveUnixLinks(target.FullName, depth + 1);
+        }
+
+        return resolved;
     }
 
     // -----------------------------------------------------------------------

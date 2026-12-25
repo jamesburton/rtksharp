@@ -285,6 +285,27 @@ public sealed class TrustCommandTests
     }
 
     [Fact]
+    public void CanonicalKey_ResolvesSymlinkedParentDirectory()
+    {
+        // Creating a symlink needs extra privilege on Windows, where only the file itself is resolved.
+        if (OperatingSystem.IsWindows())
+        {
+            return;
+        }
+
+        using var tmp = new TempDir();
+        var real = Path.Combine(tmp.Root, "real");
+        Directory.CreateDirectory(real);
+        File.WriteAllText(Path.Combine(real, "filters.toml"), "x");
+        var alias = Path.Combine(tmp.Root, "alias");
+        Directory.CreateSymbolicLink(alias, real);
+
+        Assert.Equal(
+            TrustCommand.CanonicalKey(Path.Combine(real, "filters.toml")),
+            TrustCommand.CanonicalKey(Path.Combine(alias, "filters.toml")));
+    }
+
+    [Fact]
     public void RunTrustList_Empty_PrintsExactMessage()
     {
         using var tmp = new TempDir();

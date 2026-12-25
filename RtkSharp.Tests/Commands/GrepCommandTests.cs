@@ -457,7 +457,9 @@ public sealed class GrepCommandTests
         var (exit, output, _) = await RunAsync(80, 200, false, null, "-c", "needle", file);
 
         Assert.Equal(0, exit);
-        Assert.Equal("2\n", output);
+        // Native passthrough: rg and GNU grep print the bare count for a single file, BSD grep -r
+        // (macOS without rg) prefixes the file name.
+        Assert.Contains(output, new[] { "2\n", $"{file}:2\n" });
     }
 
     [Fact]
