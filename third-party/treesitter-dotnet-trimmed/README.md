@@ -20,8 +20,9 @@ build props untouched), keeping only:
 - `tree-sitter-c`, `-cpp`, `-go`, `-java`, `-python`, `-ruby`, `-rust`,
   `-bash`, `-typescript`
 
-Result: native payload drops from ~68 MB (31 files) to ~13.6 MB (10 files)
-per RID; the packed nupkg drops from ~51 MB to ~5.5 MB.
+Result: native payload per RID drops from ~68 MB (31 files on win-x64) to ~13 MB (10 files),
+and the packed nupkg is ~14 MB for all nine RIDs. Linux and macOS libraries are named
+`libtree-sitter*`, Windows ones `tree-sitter*`; the script keeps both forms.
 
 ## Regenerating
 

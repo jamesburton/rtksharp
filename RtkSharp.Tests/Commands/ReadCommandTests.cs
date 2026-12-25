@@ -2,6 +2,7 @@ using RtkSharp;
 using RtkSharp.Cli;
 using RtkSharp.Commands.System;
 using RtkSharp.Core;
+using RtkSharp.Execution;
 
 namespace RtkSharp.Tests.Commands;
 
@@ -224,7 +225,7 @@ public sealed class ReadCommandTests
     }
 
     [Fact]
-    public async Task RunAsync_InvalidLevel_ViaRtkProgram_FallsBackAndReturns127()
+    public async Task RunAsync_InvalidLevel_ViaRtkProgram_FallsBackToRawExec()
     {
         // End-to-end: oracle-verified real behavior is that `rtk read --level bogus file` (a
         // clap-level parse failure for a PASSTHROUGH-classified verb) falls back to a raw PATH
@@ -234,8 +235,17 @@ public sealed class ReadCommandTests
         var path = NewTempFile("x\n");
         try
         {
-            var exit = await RtkProgram.RunAsync(new[] { "read", "--level", "bogus", path });
-            Assert.Equal(127, exit);
+            string[] args = ["--level", "bogus", path];
+            // macOS does ship a /usr/bin/read, so the expectation is whatever a raw exec of "read"
+            // does on this host: 127 where there is no such program.
+            var raw = await new ProcessExecutor().ExecuteAsync(new ExecutionRequest("read", args));
+            if (!OperatingSystem.IsMacOS())
+            {
+                Assert.Equal(127, raw.ExitCode);
+            }
+
+            var exit = await RtkProgram.RunAsync(["read", .. args]);
+            Assert.Equal(raw.ExitCode, exit);
         }
         finally
         {

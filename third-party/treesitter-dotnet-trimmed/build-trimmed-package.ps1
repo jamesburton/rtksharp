@@ -26,7 +26,7 @@ param(
     [string]$SourceNupkg = "$env:USERPROFILE\.nuget\packages\treesitter.dotnet\1.3.0\treesitter.dotnet.1.3.0.nupkg",
     [string]$OutputFeed = "$PSScriptRoot\local-feed",
     [string]$PackageId = "RtkSharp.TreeSitter.Trimmed",
-    [string]$PackageVersion = "1.3.0-rtksharp.1"
+    [string]$PackageVersion = "1.3.0-rtksharp.2"
 )
 
 $ErrorActionPreference = 'Stop'
@@ -50,9 +50,10 @@ try {
     $beforeBytes = (Get-ChildItem "$extracted\runtimes" -Recurse -File | Measure-Object -Property Length -Sum).Sum
 
     # Build a regex that matches "tree-sitter" (core runtime, no suffix) or
+    # Linux/macOS names carry a "lib" prefix (libtree-sitter-c.so), Windows names do not.
     # "tree-sitter-<kept-grammar>", so e.g. "cpp" doesn't accidentally match "cp".
     $escaped = ($KeepGrammars | ForEach-Object { [regex]::Escape($_) }) -join '|'
-    $keepPattern = "^tree-sitter(-($escaped))?\."
+    $keepPattern = "^(lib)?tree-sitter(-($escaped))?\."
 
     $removed = 0
     Get-ChildItem "$extracted\runtimes" -Recurse -File -Include '*.dll', '*.so', '*.dylib' | ForEach-Object {

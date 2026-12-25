@@ -2,12 +2,18 @@ name: RtkSharp CI
 
 on:
   pull_request:
-    branches: [develop, master]
+    branches: [develop, main]
     paths:
       - "RtkSharp/**"
       - "RtkSharp.Tests/**"
       - "RtkSharp.Filters/**"
       - "RtkSharp.Filters.Tests/**"
+      - "tests/fixtures/**"
+      - "hooks/**"
+      - "rust-original/src/filters/**"
+      - "third-party/treesitter-dotnet-trimmed/**"
+      - "NuGet.Config"
+      - ".gitattributes"
       - ".github/workflows/dotnet-ci.yml"
   workflow_dispatch:
 
@@ -28,18 +34,23 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the git end-to-end tests diff/show fixed historical commits
 
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.DOTNET_VERSION }}
 
       - name: dotnet build
+        id: build
         run: dotnet build RtkSharp/RtkSharp.csproj -c Release
 
       - name: dotnet test
         run: dotnet test RtkSharp.Tests/RtkSharp.Tests.csproj -c Release
 
+      # Independent suite: run it even when the step above failed, so one suite cannot hide the other.
       - name: dotnet test (RtkSharp.Filters.Tests)
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: dotnet test RtkSharp.Filters.Tests/RtkSharp.Filters.Tests.csproj -c Release
 
   # ─── Package smoke test: dotnet pack + dnx from a local feed ───
@@ -56,6 +67,8 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # MinVer computes the package version from the dotnet-v* tags
 
       - uses: actions/setup-dotnet@v4
         with:
@@ -67,19 +80,31 @@ jobs:
       - name: dotnet pack (RtkSharp.Filters)
         run: dotnet pack RtkSharp.Filters/RtkSharp.Filters.csproj -o .artifacts/packages -c Release
 
+      # The exact version just packed is pinned: an unpinned `dnx RtkSharp` would resolve the newest
+      # stable release and pass without ever running this build. `--source` (not `--add-source`)
+      # likewise keeps a same-numbered package on nuget.org from standing in for the local one.
+      - name: read packed version
+        shell: bash
+        run: |
+          PACKAGE=$(cd .artifacts/packages && ls RtkSharp.[0-9]*.nupkg)
+          VERSION=${PACKAGE#RtkSharp.}
+          echo "PACKAGE_VERSION=${VERSION%.nupkg}" >> "$GITHUB_ENV"
+
       # `dnx` ships as `dnx.cmd` on Windows, which the default `bash` shell (Git Bash)
       # on windows-latest runners does not resolve — verified locally that `dnx` is
       # invisible to Git Bash but resolves fine via pwsh/cmd. Use pwsh there, bash
       # elsewhere.
+
+      # `--version` prints the assembly version, which MinVer sets to {major}.0.0.
 
       - name: dnx --version smoke test (bash)
         if: runner.os != 'Windows'
         working-directory: .artifacts/packages
         shell: bash
         run: |
-          OUTPUT=$(dnx RtkSharp --add-source . -- --version)
+          OUTPUT=$(dnx -y "RtkSharp@$PACKAGE_VERSION" --source . -- --version)
           echo "$OUTPUT"
-          echo "$OUTPUT" | grep -q "RtkSharp 1.0.0" || {
+          echo "$OUTPUT" | grep -qF "RtkSharp ${PACKAGE_VERSION%%.*}.0.0" || {
             echo "::error::Unexpected dnx --version output: $OUTPUT"
             exit 1
           }
@@ -89,9 +114,10 @@ jobs:
         working-directory: .artifacts/packages
         shell: pwsh
         run: |
-          $output = dnx RtkSharp --add-source . -- --version
+          $output = dnx -y "RtkSharp@$env:PACKAGE_VERSION" --source . -- --version
           Write-Output $output
-          if ($output -notmatch "RtkSharp 1\.0\.0") {
+          $expected = "RtkSharp $($env:PACKAGE_VERSION.Split('.')[0]).0.0"
+          if (-not ($output -match [regex]::Escape($expected))) {
             Write-Output "::error::Unexpected dnx --version output: $output"
             exit 1
           }
@@ -100,10 +126,10 @@ jobs:
         if: runner.os != 'Windows'
         working-directory: .artifacts/packages
         shell: bash
-        run: dnx RtkSharp --add-source . -- git status
+        run: dnx -y "RtkSharp@$PACKAGE_VERSION" --source . -- git status
 
       - name: dnx passthrough smoke test (pwsh)
         if: runner.os == 'Windows'
         working-directory: .artifacts/packages
         shell: pwsh
-        run: dnx RtkSharp --add-source . -- git status
+        run: dnx -y "RtkSharp@$env:PACKAGE_VERSION" --source . -- git status
