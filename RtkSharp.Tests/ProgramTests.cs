@@ -1,3 +1,4 @@
+using System.Reflection;
 using RtkSharp;
 using Xunit;
 
@@ -6,11 +7,26 @@ namespace RtkSharp.Tests;
 public class ProgramTests
 {
     [Fact]
-    public async Task RunAsync_VersionFlag_PrintsVersionAndReturnsZero()
+    public async Task RunAsync_VersionFlag_PrintsPackageVersionAndReturnsZero()
     {
-        int exitCode = await RtkProgram.RunAsync(new[] { "--version" });
+        var expected = typeof(RtkProgram).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion.Split('+')[0];
+        var previous = Console.Out;
+        using var writer = new StringWriter();
+        int exitCode;
+
+        try
+        {
+            Console.SetOut(writer);
+            exitCode = await RtkProgram.RunAsync(new[] { "--version" });
+        }
+        finally
+        {
+            Console.SetOut(previous);
+        }
 
         Assert.Equal(0, exitCode);
+        Assert.Equal($"RtkSharp {expected}", writer.ToString().Trim());
     }
 
     [Fact]

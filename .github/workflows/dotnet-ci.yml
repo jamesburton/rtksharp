@@ -95,7 +95,7 @@ jobs:
       # invisible to Git Bash but resolves fine via pwsh/cmd. Use pwsh there, bash
       # elsewhere.
 
-      # `--version` prints the assembly version, which MinVer sets to {major}.0.0.
+      # `--version` must print exactly the version that was packed.
 
       - name: dnx --version smoke test (bash)
         if: runner.os != 'Windows'
@@ -104,7 +104,7 @@ jobs:
         run: |
           OUTPUT=$(dnx -y "RtkSharp@$PACKAGE_VERSION" --source . -- --version)
           echo "$OUTPUT"
-          echo "$OUTPUT" | grep -qF "RtkSharp ${PACKAGE_VERSION%%.*}.0.0" || {
+          echo "$OUTPUT" | grep -qxF "RtkSharp $PACKAGE_VERSION" || {
             echo "::error::Unexpected dnx --version output: $OUTPUT"
             exit 1
           }
@@ -116,8 +116,7 @@ jobs:
         run: |
           $output = dnx -y "RtkSharp@$env:PACKAGE_VERSION" --source . -- --version
           Write-Output $output
-          $expected = "RtkSharp $($env:PACKAGE_VERSION.Split('.')[0]).0.0"
-          if (-not ($output -match [regex]::Escape($expected))) {
+          if ($output -notcontains "RtkSharp $env:PACKAGE_VERSION") {
             Write-Output "::error::Unexpected dnx --version output: $output"
             exit 1
           }

@@ -1,4 +1,5 @@
 using System.IO;
+using System.Reflection;
 using System.Text;
 using RtkSharp.Cli;
 using RtkSharp.Core;
@@ -262,8 +263,11 @@ internal static class RtkProgram
 
     private static string GetVersion()
     {
-        var version = typeof(RtkProgram).Assembly.GetName().Version?.ToString(3);
-        return $"RtkSharp {version ?? "0.0.0"}";
+        // MinVer pins AssemblyVersion to {major}.0.0.0, so the package version is only carried by
+        // the informational version, which has the commit SHA appended as "+<sha>".
+        var version = typeof(RtkProgram).Assembly
+            .GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion;
+        return $"RtkSharp {version?.Split('+')[0] ?? "0.0.0"}";
     }
 
     private static string GetHelp() =>
